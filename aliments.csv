@@ -1,0 +1,21 @@
+nom,prix_kg,kcal,proteines,glucides,lipides,max_g
+Poulet (blanc),22,120,22.5,0,2.6,400
+Bœuf haché,35,215,18,0,15,250
+Œufs,10,143,12.6,0.7,9.5,300
+Thon en boîte,28,116,26,0,1,200
+Sardines en boîte,16,208,25,0,11,200
+Lentilles (sèches),6,350,25,60,1.1,150
+Pois chiches (secs),6,364,19,61,6,150
+Riz,3.8,360,7,79,0.6,300
+Pâtes,2.2,350,12,72,1.5,300
+Semoule,2,360,12,73,1.5,300
+Pain,1,270,9,55,1,400
+Pommes de terre,2,77,2,17,0.1,500
+Flocons d'avoine,9,370,13,60,7,150
+Lait demi-écrémé,1.7,47,3.3,4.8,1.6,500
+Yaourt nature,4,61,3.5,4.7,3.3,400
+Huile d'olive,20,884,0,0,100,40
+Cacahuètes,12,567,26,16,49,60
+Banane,5,89,1.1,23,0.3,300
+Dattes,8,282,2.5,75,0.4,100
+Carottes,2,41,0.9,10,0.2,300
