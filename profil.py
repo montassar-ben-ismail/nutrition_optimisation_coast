@@ -30,7 +30,7 @@ KCAL_PAR_G = {"proteines": 4, "glucides": 4, "lipides": 9}
 
 def calculer_cible(sexe, age, poids, taille, activite, objectif, sport):
     """Retourne la cible du jour : calories, protéines, lipides, glucides (g)."""
-    # 1) Métabolisme de base (formule de Mifflin-St Jeor)
+    # 1) Métabolisme de base BMR (formule de Mifflin-St Jeor)
     base = 10 * poids + 6.25 * taille - 5 * age
     base += 5 if sexe == "Homme" else -161
 

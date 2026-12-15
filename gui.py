@@ -1,4 +1,4 @@
-"""Interface Tkinter : profil du sportif, choix des aliments, résultats de l'AG."""
+"""Interface Tkinter : profil du sportif, choix des aliments, résultats de l'Algo Genetique"""
 
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -37,7 +37,7 @@ class Application(tk.Tk):
     # ------------------------------------------------------------------
     def _onglet_profil(self):
         page = ttk.Frame(self.onglets, padding=10)
-        self.onglets.add(page, text="1. Profil")
+        self.onglets.add(page, text="Profil")
 
         cadre = ttk.LabelFrame(page, text="Profil du sportif", padding=10)
         cadre.pack(fill="x")
@@ -96,7 +96,7 @@ class Application(tk.Tk):
     # ------------------------------------------------------------------
     def _onglet_aliments(self):
         page = ttk.Frame(self.onglets, padding=10)
-        self.onglets.add(page, text="2. Aliments")
+        self.onglets.add(page, text="Aliments")
 
         ttk.Label(page, text="Cochez les aliments autorisés. Les prix et les "
                              "quantités maximales sont modifiables.").grid(
@@ -132,7 +132,7 @@ class Application(tk.Tk):
     # ------------------------------------------------------------------
     def _onglet_resultats(self):
         page = ttk.Frame(self.onglets, padding=10)
-        self.onglets.add(page, text="3. Résultats")
+        self.onglets.add(page, text="Résultats")
 
         self.table = ttk.Treeview(page, columns=("qte", "cout"), height=8)
         self.table.heading("#0", text="Aliment")

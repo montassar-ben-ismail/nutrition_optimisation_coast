@@ -7,8 +7,7 @@ programmation linéaire (simplexe).
 
 ## Fonctionnalités
 
-- Calcul personnalisé de la cible nutritionnelle (formule de Mifflin-St Jeor,
-  niveau d'activité, objectif, type de sport).
+- Calcul personnalisé de la cible nutritionnelle (formule de Mifflin-St Jeor,niveau d'activité, objectif, type de sport).
 - Base de 20 aliments avec prix et quantités maximales modifiables.
 - Optimisation du menu par algorithme génétique (coût minimal + pénalités).
 - Interface graphique Tkinter en 3 onglets : Profil, Aliments, Résultats.
@@ -112,8 +111,7 @@ et n'ont pas besoin de la GUI.
   `max_g // 10`.
 - **Population initiale** : tirages aléatoires rendus creux (40 % de gènes à 0).
 - **Fitness à minimiser** : `coût + λ × pénalité`, avec `λ = 200`.
-- **Pénalités** : calories hors de ±2 %, protéines inférieures à la cible,
-  glucides hors de ±10 %, lipides hors de la bande 20–35 % des calories.
+- **Pénalités** : calories hors de ±2 %, protéines inférieures à la cible,glucides hors de ±10 %, lipides hors de la bande 20–35 % des calories.
 - **Sélection** : tournoi de taille 3.
 - **Croisement** : uniforme, probabilité 0,8.
 - **Mutation** : probabilité 0,10 ; valeur aléatoire ou ajustement de ±1 à 3 pas.
@@ -174,9 +172,6 @@ py -X utf8 baseline.py
 
 - L'AG converge vers des optimums locaux : écart d'environ 14 à 27 % avec le
   simplexe selon la graine (meilleur résultat observé : 4,44 TND sur 50 graines).
-- La comparaison GUI utilise le simplexe continu, moins favorable à l'AG que
-  l'optimum discret réel.
+- La comparaison GUI utilise le simplexe continu, moins favorable à l'AG que l'optimum discret réel.
 - Pas encore de tests automatisés.
-- Améliorations possibles : recherche locale (AG mémétique), opérateur de
-  réparation des solutions infaisables, affichage de la graine, export du menu,
-  ajout d'aliments depuis l'interface.
+- Améliorations possibles : recherche locale (AG mémétique), opérateur de réparation des solutions infaisables, affichage de la graine, export du menu, ajout d'aliments depuis l'interface.
