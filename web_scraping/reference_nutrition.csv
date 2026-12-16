@@ -1,0 +1,47 @@
+type,mots_cles,exclure,kcal,proteines,glucides,lipides,max_g,categorie,densite,poids_unite_g
+Poulet entier,poulet,escalope|cuisse|filet|haut|aile|blanc,195,19,0,13,300,Viandes,1,0
+Escalope de poulet,escalope+poulet|filet+poulet,,120,22.5,0,2.6,400,Viandes,1,0
+Cuisse de poulet,cuisse+poulet,,177,18,0,11,300,Viandes,1,0
+Dinde,dinde,,150,20,0,8,300,Viandes,1,0
+Bœuf haché,boeuf,seche|sechee,215,18,0,15,250,Viandes,1,0
+Saumon,saumon,fume,208,20,0,13,200,Poissons,1,0
+Merlu,merlu,,85,17,0,1,300,Poissons,1,0
+Crevettes,crevette|chevrette,,99,24,0.2,0.3,200,Poissons,1,0
+Concentré de tomate,concentre+tomate,,95,4.3,19,0.5,60,Conserves,1,0
+Tomate,tomate,concentre|sauce|seche|sechee,18,0.9,3.9,0.2,300,Légumes,1,0
+Sardines (conserve),sardine,marine|marinee,208,25,0,11,200,Conserves,1,0
+Thon (conserve),thon,,190,25,0,10,200,Conserves,1,0
+Petits pois et carottes,petit+pois+carotte,,50,3,8,0.5,200,Conserves,1,0
+Pois chiches (conserve),pois+chiche+conserve,,135,7.5,21,2.5,300,Conserves,1,0
+Lentilles (conserve),lentille+conserve,,116,9,20,0.4,300,Conserves,1,0
+Haricots (conserve),haricot+conserve,,115,7.5,20,0.5,300,Conserves,1,0
+Carotte,carotte,,27,0.6,5.8,0.2,200,Légumes,1,0
+Huile d'olive,huile+olive,sardine|thon|maquereau|anchois|hareng|saumon,884,0,0,100,40,Matières grasses,0.91,0
+Huile végétale,huile,olive|friture|sardine|thon|maquereau|anchois|hareng|saumon,884,0,0,100,40,Matières grasses,0.92,0
+Lait demi-écrémé,lait,aromatise|concentre,47,3.3,4.8,1.6,500,Produits laitiers,1.03,0
+Salade,salade,fruit|poulpe|sauce,15,1.4,2.9,0.2,200,Légumes,1,300
+Épinard,epinard,,23,2.9,3.6,0.4,300,Légumes,1,0
+Chou-fleur,chou+fleur,,25,1.9,5,0.3,300,Légumes,1,0
+Aubergine,aubergine,,25,1,6,0.2,300,Légumes,1,0
+Pomme de terre,pomme+terre,,77,2,17,0.1,500,Légumes,1,0
+Concombre,concombre,,15,0.65,3.6,0.1,300,Légumes,1,0
+Courgette,courgette,,17,1.2,3.1,0.3,300,Légumes,1,0
+Poivron,poivron,,26,1,6,0.3,200,Légumes,1,0
+Kiwi,kiwi,,61,1.1,14.7,0.5,200,Fruits,1,80
+Orange,orange,,47,0.9,11.8,0.1,300,Fruits,1,0
+Pomme,pomme,terre,52,0.3,13.8,0.2,300,Fruits,1,0
+Dattes,datte,pate|pops,282,2.5,75,0.4,100,Fruits,1,0
+Pain,pain,farine|brioche,270,9,55,1,400,Céréales,1,0
+Flocons d'avoine,avoine,,370,13,60,7,150,Céréales,1,0
+Pâtes,pate,cacahuete|noisette|bsissa|datte|foul|mdames|tartiner,350,12,72,1.5,300,Céréales,1,0
+Semoule / Couscous,semoule|couscous,,360,12,73,1.5,300,Céréales,1,0
+Riz,riz,vinaigre,360,7,79,0.6,300,Céréales,1,0
+Farine,farine,avoine|preparation|kaak|gateau|gluten|tortilla,364,10,76,1,200,Céréales,1,0
+Lentilles (sèches),lentille,,350,25,60,1.1,150,Légumes secs,1,0
+Pois chiches (secs),pois+chiche,,364,19,61,6,150,Légumes secs,1,0
+Haricots (secs),haricot,,330,23,60,1.5,150,Légumes secs,1,0
+Fèves,feve|fevette,,341,26,58,1.5,150,Légumes secs,1,0
+Œufs,oeuf,,143,12.6,0.7,9.5,300,Œufs,1,60
+Yaourt nature,yaourt+nature,grec|grecque|skyr|sucre|boire,61,3.5,4.7,3.3,400,Produits laitiers,1,0
+Yaourt grec,grecque+nature|grec+nature,sucre,97,3.8,3.6,7.5,300,Produits laitiers,1,0
+Skyr,skyr+nature,fraise,63,11,4,0.2,300,Produits laitiers,1,0

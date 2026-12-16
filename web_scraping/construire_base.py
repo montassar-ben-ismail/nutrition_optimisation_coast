@@ -21,16 +21,22 @@ def lire_nombre(texte):
 
 
 def parser_conditionnement(texte):
-    """'500 g', '1 L', '6 x 125 g'... -> (quantité, 'kg' ou 'l'), ou None."""
+    """'500 g', '1 L', '6 x 125 g', 'le kg'... -> (quantité, 'kg' ou 'l'), ou None."""
     t = str(texte).lower().replace(",", ".").replace("×", "x")
-    m = re.search(r"(?:(\d+)\s*x\s*)?(\d+(?:\.\d+)?)\s*(kg|gr|g|ml|cl|l)\b", t)
+    m = re.search(r"(?:(\d+)\s*x\s*)?(\d+(?:\.\d+)?)\s*"
+                  r"(kilos?|kg|grammes?|gr|g|ml|cl|litres?|l)\b", t)
     if not m:
+        # Poids ou volume indiqué sans chiffre : « le kg », « le litre »...
+        if re.search(r"\b(kilos?|kg)\b", t):
+            return 1.0, "kg"
+        if re.search(r"\blitres?\b", t):
+            return 1.0, "l"
         return None
     n = int(m.group(1)) if m.group(1) else 1
     v, u = float(m.group(2)), m.group(3)
-    if u in ("g", "gr"):
+    if u in ("g", "gr") or u.startswith("gramme"):
         return n * v / 1000, "kg"
-    if u == "kg":
+    if u == "kg" or u.startswith("kilo"):
         return n * v, "kg"
     if u == "ml":
         return n * v / 1000, "l"
@@ -40,20 +46,36 @@ def parser_conditionnement(texte):
 
 
 def parser_pieces(texte):
-    """'6 pièces', 'boîte de 30 oeufs' -> nombre de pièces, ou None."""
-    m = re.search(r"(\d+)\s*(?:pieces?|pcs?|oeufs?|unites?)\b", normaliser(texte))
-    return int(m.group(1)) if m else None
+    """'6 pièces', 'boîte de 30 oeufs', 'la pièce' -> nombre de pièces, ou None."""
+    t = normaliser(texte)
+    m = re.search(r"(\d+)\s*(?:pieces?|pcs?|oeufs?|unites?)\b", t)
+    if m:
+        return int(m.group(1))
+    if re.search(r"\b(?:la\s+)?pieces?\b", t):
+        return 1
+    return None
 
 
 def construire(entree, sortie, rapport, par_type=1):
     reference = charger_reference()
+    reference_laitiers = [r for r in reference if r["categorie"] == "Produits laitiers"]
     par_type_dict, rejetes, total = {}, [], 0
     with open(entree, newline="", encoding="utf-8") as f:
         for l in csv.DictReader(f):
             total += 1
             nom = l["nom"].strip()
             cond = l.get("conditionnement", "") or ""
-            e = trouver_type(nom, reference)
+            categorie = l.get("categorie", "")
+            # « conserve » distingue les conserves des produits secs.
+            contexte = nom
+            if "conserve" in normaliser(categorie):
+                contexte += " conserve"
+            e = trouver_type(contexte, reference)
+            # Second recours : le conditionnement seulement pour les produits
+            # laitiers (ex. « Yaourt ... - nature »), afin d'éviter qu'un arôme
+            # (« Pomme-Vanille ») soit confondu avec un fruit.
+            if e is None:
+                e = trouver_type(f"{contexte} {cond}", reference_laitiers)
             if e is None:
                 rejetes.append((nom, "type d'aliment non reconnu ou exclu"))
                 continue

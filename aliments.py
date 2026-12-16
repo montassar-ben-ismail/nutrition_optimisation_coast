@@ -7,8 +7,8 @@ Colonnes du CSV : nom, prix_kg (TND), kcal, proteines, glucides, lipides
 import csv
 import os
 
-CHEMIN_DEFAUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "aliments.csv")
-
+CHEMIN_DEFAUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "web_scraping", "aliments_nouvelle.csv")
 
 def charger_aliments(chemin=CHEMIN_DEFAUT):
     aliments = []
