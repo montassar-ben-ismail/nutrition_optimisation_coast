@@ -127,6 +127,18 @@ button:focus-visible,
   animation: md-pulse 1.8s ease-in-out infinite;
 }
 
+@keyframes md-halo {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.98);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;

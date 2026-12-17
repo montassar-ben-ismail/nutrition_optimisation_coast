@@ -29,9 +29,16 @@ import { RADIUS } from '../theme.js'
 
 const TOUTES = 'Toutes'
 
+// Affichage en lecture seule du prix au kg, format français (ex. 5,52).
+const formatPrix = (valeur) => {
+  const n = Number(valeur)
+  return Number.isFinite(n)
+    ? n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    : '—'
+}
+
 export default function AlimentTable({
   aliments,
-  onModifier,
   onToggle,
   onToggleAll,
   chargement = false,
@@ -73,9 +80,16 @@ export default function AlimentTable({
   }
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 2.5, md: 3.5 } }}>
       <Card>
-        <Box sx={{ p: { xs: 2.5, sm: 3 }, display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <Box
+          sx={{
+            p: { xs: 2.5, sm: 3, md: 3.5 },
+            display: 'flex',
+            flexDirection: 'column',
+            gap: { xs: 2, sm: 2.5 },
+          }}
+        >
           <Box
             sx={{
               display: 'flex',
@@ -105,7 +119,7 @@ export default function AlimentTable({
                   Base alimentaire
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  Ajustez les prix et quantités maximales, puis choisissez les aliments autorisés.
+                  Choisissez les aliments autorisés pour votre menu.
                 </Typography>
               </Box>
             </Box>
@@ -120,7 +134,7 @@ export default function AlimentTable({
           <Box
             sx={{
               display: 'grid',
-              gap: 1.5,
+              gap: 2,
               gridTemplateColumns: { xs: '1fr', sm: 'minmax(0, 1fr) auto' },
               alignItems: 'start',
             }}
@@ -183,7 +197,7 @@ export default function AlimentTable({
 
       {chargement ? (
         <Card>
-          <Box sx={{ p: { xs: 2.5, sm: 3 }, display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <Box sx={{ p: { xs: 2.5, sm: 3, md: 3.5 }, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2 }}>
               <SkeletonBlock width="35%" height={22} />
               <SkeletonBlock width={90} height={26} />
@@ -216,12 +230,12 @@ export default function AlimentTable({
         <Card tonal sx={{ borderStyle: 'dashed' }}>
           <Box
             sx={{
-              p: { xs: 3, sm: 4 },
+              p: { xs: 3, sm: 4, md: 4.5 },
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               textAlign: 'center',
-              gap: 1.5,
+              gap: 2,
             }}
           >
             <Box
@@ -250,7 +264,7 @@ export default function AlimentTable({
         <Box
           sx={{
             display: 'grid',
-            gap: 1.5,
+            gap: { xs: 1.5, sm: 2 },
             gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' },
           }}
         >
@@ -267,7 +281,7 @@ export default function AlimentTable({
                   : p.background.paper,
               }}
             >
-              <Box sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+              <Box sx={{ p: { xs: 2, sm: 2.5 }, display: 'flex', flexDirection: 'column', gap: 1.75 }}>
                 <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
                   <Checkbox
                     checked={a.actif}
@@ -277,41 +291,36 @@ export default function AlimentTable({
                   />
                   <Box sx={{ flexGrow: 1, minWidth: 0 }}>
                     <Typography sx={{ fontWeight: 500, lineHeight: 1.3 }}>{a.nom}</Typography>
-                    <Box
-                      sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 1,
-                        flexWrap: 'wrap',
-                        mt: 0.75,
-                      }}
-                    >
+                    <Box sx={{ mt: 0.75 }}>
                       <Chip
                         label={a.categorie || 'Autre'}
                         size="small"
                         tone={a.actif ? 'tonal' : 'default'}
                       />
-                      <Typography variant="caption" color="text.secondary">
-                        {Math.round(a.kcal)} kcal · {a.proteines} g P / 100 g
-                      </Typography>
                     </Box>
                   </Box>
                 </Box>
-                <Box sx={{ display: 'grid', gap: 1.25, gridTemplateColumns: '1fr 1fr' }}>
-                  <TextField
-                    label="Prix (TND/kg)"
-                    type="number"
-                    value={a.prix_kg}
-                    onChange={(e) => onModifier(a.index, 'prix_kg', e.target.value)}
-                    slotProps={{ htmlInput: { min: 0, step: 0.01 } }}
-                  />
-                  <TextField
-                    label="Max (g/jour)"
-                    type="number"
-                    value={a.max_g}
-                    onChange={(e) => onModifier(a.index, 'max_g', e.target.value)}
-                    slotProps={{ htmlInput: { min: 10, step: 10 } }}
-                  />
+                <Box
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 1,
+                    px: 1.25,
+                    py: 1,
+                    borderRadius: `${RADIUS.sm}px`,
+                    bgcolor: alpha(p.onSurface, isDark ? 0.06 : 0.03),
+                  }}
+                >
+                  <Typography component="span" variant="body2" color="text.secondary">
+                    Prix
+                  </Typography>
+                  <Box
+                    component="span"
+                    sx={{ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}
+                  >
+                    {formatPrix(a.prix_kg)} TND/kg
+                  </Box>
                 </Box>
               </Box>
             </Card>
@@ -341,6 +350,7 @@ export default function AlimentTable({
                 // peint (`collapse` l'ignore sur les cellules d'en-tête).
                 borderCollapse: 'separate',
                 borderSpacing: 0,
+                '& .MuiTableCell-root': { py: { xs: 1, sm: 1.25 } },
               }}
             >
               <TableHead>
@@ -361,8 +371,6 @@ export default function AlimentTable({
                   </TableCell>
                   <TableCell>Aliment</TableCell>
                   <TableCell>Catégorie</TableCell>
-                  <TableCell align="right">kcal / 100 g</TableCell>
-                  <TableCell align="right">Prix (TND/kg)</TableCell>
                   <TableCell
                     align="right"
                     sx={{
@@ -370,7 +378,7 @@ export default function AlimentTable({
                       borderTopRightRadius: `${RADIUS.md - 1}px`,
                     }}
                   >
-                    Max (g/jour)
+                    Prix (TND/kg)
                   </TableCell>
                 </TableRow>
               </TableHead>
@@ -404,38 +412,13 @@ export default function AlimentTable({
                         tone={a.actif ? 'tonal' : 'default'}
                       />
                     </TableCell>
-                    <TableCell align="right" sx={{ color: 'text.secondary', fontVariantNumeric: 'tabular-nums' }}>
-                      {Math.round(a.kcal)}
-                    </TableCell>
-                    <TableCell align="right" sx={{ width: 132 }}>
-                      <TextField
-                        type="number"
-                        value={a.prix_kg}
-                        onChange={(e) => onModifier(a.index, 'prix_kg', e.target.value)}
-                        slotProps={{
-                          htmlInput: {
-                            min: 0,
-                            step: 0.01,
-                            'aria-label': `Prix au kg pour ${a.nom}`,
-                            style: { textAlign: 'right' },
-                          },
-                        }}
-                      />
-                    </TableCell>
                     <TableCell align="right" sx={{ width: 132, pr: 2.5 }}>
-                      <TextField
-                        type="number"
-                        value={a.max_g}
-                        onChange={(e) => onModifier(a.index, 'max_g', e.target.value)}
-                        slotProps={{
-                          htmlInput: {
-                            min: 10,
-                            step: 10,
-                            'aria-label': `Quantité maximale pour ${a.nom}`,
-                            style: { textAlign: 'right' },
-                          },
-                        }}
-                      />
+                      <Box
+                        component="span"
+                        sx={{ fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}
+                      >
+                        {formatPrix(a.prix_kg)}
+                      </Box>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -444,8 +427,8 @@ export default function AlimentTable({
           </TableContainer>
           <Box
             sx={{
-              px: 2.5,
-              py: 1.5,
+              px: { xs: 2.5, sm: 3 },
+              py: { xs: 1.5, sm: 1.75 },
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -457,9 +440,6 @@ export default function AlimentTable({
           >
             <Typography variant="body2" color="text.secondary">
               {filtres.length} aliment(s) affiché(s) · {nbFiltresActifs} sélectionné(s)
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
-              Valeurs nutritionnelles pour 100 g
             </Typography>
           </Box>
         </Card>
