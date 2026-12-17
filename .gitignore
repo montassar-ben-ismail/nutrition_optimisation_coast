@@ -28,3 +28,7 @@ Thumbs.db
 
 # Journaux
 *.log
+
+# Vercel (cache local et sortie de build)
+.vercel/
+deepseek.md
