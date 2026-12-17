@@ -2,7 +2,6 @@ import { Box, Chip, Drawer, IconButton, List, ListItemButton, Tooltip, Typograph
 import { alpha, useTheme } from '@mui/material/styles'
 import { NavLink as RouterNavLink } from 'react-router-dom'
 import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded'
-import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded'
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded'
 import { NAV_ITEMS } from './navItems.js'
 import { RADIUS } from '../../theme.js'
@@ -10,7 +9,7 @@ import { RADIUS } from '../../theme.js'
 const DRAWER_WIDTH = 280
 const RAIL_WIDTH = 88
 
-function Brand({ compact = false }) {
+function Brand({ compact = false, grow = false }) {
   if (compact) {
     return (
       <Box
@@ -36,14 +35,17 @@ function Brand({ compact = false }) {
         display: 'flex',
         alignItems: 'center',
         gap: 1.5,
-        p: 1.75,
+        p: 2,
+        width: grow ? 'auto' : '100%',
+        flexGrow: grow ? 1 : 0,
+        minWidth: 0,
+        boxSizing: 'border-box',
         borderRadius: `${RADIUS.lg}px`,
         color: '#fff',
         background: 'linear-gradient(135deg, #1A237E 0%, #3949AB 65%, #00BCD4 145%)',
         boxShadow: 'var(--md-shadow-soft)',
         position: 'relative',
         overflow: 'hidden',
-        flexGrow: 1,
       }}
     >
       <Box
@@ -59,8 +61,8 @@ function Brand({ compact = false }) {
       />
       <Box
         sx={{
-          width: 42,
-          height: 42,
+          width: 46,
+          height: 46,
           borderRadius: `${RADIUS.md}px`,
           display: 'grid',
           placeItems: 'center',
@@ -69,41 +71,22 @@ function Brand({ compact = false }) {
           position: 'relative',
         }}
       >
-        <FitnessCenterRoundedIcon sx={{ fontSize: 22 }} />
+        <FitnessCenterRoundedIcon sx={{ fontSize: 24 }} />
       </Box>
-      <Box sx={{ position: 'relative' }}>
-        <Typography component="p" sx={{ fontWeight: 700, fontSize: '1.05rem', letterSpacing: '.2px', lineHeight: 1.2 }}>
+      <Box sx={{ position: 'relative', minWidth: 0 }}>
+        <Typography
+          component="p"
+          sx={{
+            fontWeight: 700,
+            fontSize: { xs: '1.15rem', md: '1.25rem' },
+            letterSpacing: '-0.1px',
+            lineHeight: 1.2,
+            whiteSpace: 'nowrap',
+          }}
+        >
           NutriSport
         </Typography>
-        <Typography component="p" sx={{ fontSize: '.72rem', color: 'rgba(255,255,255,.78)', letterSpacing: '.3px' }}>
-          Menu minimal · AG
-        </Typography>
       </Box>
-    </Box>
-  )
-}
-
-function TipCard() {
-  const theme = useTheme()
-  const p = theme.palette
-  return (
-    <Box
-      sx={{
-        p: 2,
-        borderRadius: `${RADIUS.lg}px`,
-        bgcolor: p.surfaceVariant,
-        border: `1px solid ${alpha(p.outlineVariant, 0.8)}`,
-      }}
-    >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.75 }}>
-        <AutoAwesomeRoundedIcon sx={{ fontSize: 18, color: p.tertiary.main }} />
-        <Typography variant="labelLarge" sx={{ fontWeight: 600 }}>
-          Astuce
-        </Typography>
-      </Box>
-      <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.5 }}>
-        Fixez une graine dans les paramètres AG pour reproduire exactement un menu.
-      </Typography>
     </Box>
   )
 }
@@ -204,7 +187,6 @@ export default function SideNav({ mode = 'permanent', open = false, onClose, nbA
           </List>
         </Box>
         <Box sx={{ mt: 'auto', display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-          <TipCard />
           <Typography variant="caption" color="text.secondary" sx={{ px: 1.5 }}>
             v1.0 · Material Design 3
           </Typography>
@@ -345,7 +327,7 @@ export default function SideNav({ mode = 'permanent', open = false, onClose, nbA
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-        <Brand />
+        <Brand grow />
         <IconButton onClick={onClose} aria-label="Fermer le menu de navigation">
           <CloseRoundedIcon />
         </IconButton>
@@ -370,7 +352,6 @@ export default function SideNav({ mode = 'permanent', open = false, onClose, nbA
         </List>
       </Box>
       <Box sx={{ mt: 'auto', display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-        <TipCard />
         <Typography variant="caption" color="text.secondary" sx={{ px: 1.5 }}>
           v1.0 · Material Design 3
         </Typography>

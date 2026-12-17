@@ -95,9 +95,11 @@ export default function TopBar({ onOpenDrawer, showMenuButton, title, subtitle }
             >
               {title}
             </Typography>
-            <Typography noWrap variant="caption" color="text.secondary">
-              {subtitle}
-            </Typography>
+            {subtitle && (
+              <Typography noWrap variant="caption" color="text.secondary">
+                {subtitle}
+              </Typography>
+            )}
           </Box>
         </Box>
 

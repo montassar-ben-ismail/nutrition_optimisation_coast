@@ -14,13 +14,32 @@ import AlimentTable from './components/AlimentTable.jsx'
 import Resultats from './components/Resultats.jsx'
 
 const PROFIL_INITIAL = {
-  sexe: 'Homme',
-  age: 25,
-  poids: 75,
-  taille: 178,
-  activite: 'Modéré',
-  objectif: 'Maintien',
-  sport: 'Mixte',
+  sexe: '',
+  age: '',
+  poids: '',
+  taille: '',
+  activite: '',
+  objectif: '',
+  sport: '',
+}
+
+function profilComplet(source) {
+  if (!source.sexe || !source.activite || !source.objectif || !source.sport) return false
+  if (source.age === '' || source.poids === '' || source.taille === '') return false
+  const age = Number(source.age)
+  const poids = Number(source.poids)
+  const taille = Number(source.taille)
+  return (
+    Number.isFinite(age) &&
+    age >= 10 &&
+    age <= 100 &&
+    Number.isFinite(poids) &&
+    poids >= 30 &&
+    poids <= 250 &&
+    Number.isFinite(taille) &&
+    taille >= 120 &&
+    taille <= 230
+  )
 }
 
 const OPTIONS_INITIALES = {
@@ -89,19 +108,17 @@ export default function App() {
 
   useEffect(() => {
     chargerDonnees()
-    calculerCible(payloadProfil(PROFIL_INITIAL))
-      .then(setCible)
-      .catch(() => {
-        /* le calcul manuel reste disponible depuis l'écran Profil */
-      })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [chargerDonnees])
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
   }, [location.pathname, reduce])
 
   const calculer = async () => {
+    if (!profilComplet(profil)) {
+      notifier('Renseignez tous les champs du profil avec des valeurs valides.', 'error')
+      return
+    }
     try {
       const c = await calculerCible(payloadProfil())
       setCible(c)
@@ -112,6 +129,11 @@ export default function App() {
   }
 
   const lancerOptimisation = async () => {
+    if (!profilComplet(profil)) {
+      notifier('Renseignez d’abord tous les champs de votre profil.', 'error')
+      navigate('/profil')
+      return
+    }
     const actifs = aliments.filter((a) => a.actif)
     if (actifs.length < 3) {
       notifier('Cochez au moins 3 aliments pour lancer l’optimisation.', 'error')
@@ -194,12 +216,6 @@ export default function App() {
     }
   }
 
-  const modifierAliment = (index, champ, valeur) => {
-    setAliments((liste) =>
-      liste.map((a, i) => (i === index ? { ...a, [champ]: valeur } : a)),
-    )
-  }
-
   const basculerAliment = (index) => {
     setAliments((liste) =>
       liste.map((a, i) => (i === index ? { ...a, actif: !a.actif } : a)),
@@ -213,14 +229,13 @@ export default function App() {
   const nbActifs = aliments.filter((a) => a.actif).length
 
   const pageProfil = (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 2.5, md: 3.5 } }}>
       <ProfilForm
         profil={profil}
         onChange={setProfil}
         options={options}
         cible={cible}
         onCalculer={calculer}
-        nbAliments={aliments.length}
       />
       <ParametresAG params={params} onChange={setParams} />
     </Box>
@@ -229,7 +244,6 @@ export default function App() {
   const pageAliments = (
     <AlimentTable
       aliments={aliments}
-      onModifier={modifierAliment}
       onToggle={basculerAliment}
       onToggleAll={toutSelectionner}
       chargement={chargementAliments}

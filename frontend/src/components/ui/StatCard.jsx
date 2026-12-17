@@ -39,7 +39,7 @@ export default function StatCard({ icon: Icon, label, value, helper, tone = 'pri
       <Card hoverable sx={{ height: '100%' }}>
         <Box
           sx={{
-            p: { xs: 2, sm: 2.5 },
+            p: { xs: 2.25, sm: 2.75 },
             display: 'flex',
             flexDirection: 'column',
             gap: 1.5,
