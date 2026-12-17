@@ -1,68 +1,63 @@
-import { Box, MenuItem, Typography } from '@mui/material'
+import { Box, MenuItem, Typography, useMediaQuery } from '@mui/material'
 import { motion, useReducedMotion } from 'framer-motion'
 import { alpha, useTheme } from '@mui/material/styles'
 import CalculateRoundedIcon from '@mui/icons-material/CalculateRounded'
-import LocalFireDepartmentRoundedIcon from '@mui/icons-material/LocalFireDepartmentRounded'
-import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded'
-import GrainRoundedIcon from '@mui/icons-material/GrainRounded'
-import WaterDropRoundedIcon from '@mui/icons-material/WaterDropRounded'
 import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded'
 import PersonRoundedIcon from '@mui/icons-material/PersonRounded'
 import Card from './ui/Card.jsx'
 import Button from './ui/Button.jsx'
 import Chip from './ui/Chip.jsx'
 import TextField from './ui/TextField.jsx'
-import StatCard from './ui/StatCard.jsx'
+import RepartitionCalorique from './RepartitionCalorique.jsx'
 import { RADIUS } from '../theme.js'
 
 const EASE = [0.2, 0, 0, 1]
 
-export default function ProfilForm({ profil, onChange, options, cible, onCalculer, nbAliments = 0 }) {
+// Libellés affichés uniquement : la valeur envoyée à l'API reste le niveau d'activité.
+const LIBELLES_ACTIVITE = {
+  Sédentaire: 'Sédentaire (0 jour/semaine)',
+  Léger: 'Léger (1–2 jours/semaine)',
+  Modéré: 'Modéré (3–4 jours/semaine)',
+  Intense: 'Intense (5–6 jours/semaine)',
+  'Très intense': 'Très intense (7 jours/semaine)',
+}
+
+// Versions longues sur grand écran, versions courtes en dessous pour que
+// chaque étape tienne sur une seule ligne dès 720 px de large.
+const GUIDE_ETAPES = [
+  {
+    longue:
+      'Renseignez vos informations personnelles, puis cliquez sur « Calculer la cible » pour déterminer vos besoins nutritionnels journaliers.',
+    courte: 'Renseignez vos informations, cliquez sur « Calculer la cible ».',
+  },
+  {
+    longue: 'Sélectionnez les aliments que vous souhaitez acheter (au moins 3 aliments).',
+    courte: 'Sélectionnez au moins 3 aliments à acheter.',
+  },
+  {
+    longue:
+      'Cliquez sur « Optimiser le menu » pour générer un menu journalier au coût minimal, tout en respectant vos besoins nutritionnels.',
+    courte: 'Cliquez sur « Optimiser le menu » pour votre menu au coût minimal.',
+  },
+]
+
+export default function ProfilForm({ profil, onChange, options, cible, onCalculer }) {
   const theme = useTheme()
   const p = theme.palette
   const isDark = p.mode === 'dark'
   const reduce = useReducedMotion()
+  // Texte complet quand la carte est assez large, sinon version courte.
+  const guideComplet = useMediaQuery('(min-width:1360px)')
+  // Une seule ligne par étape dès 720 px de large.
+  const guideUneLigne = useMediaQuery('(min-width:720px)')
 
   const champ = (nom) => ({
     value: profil[nom] ?? '',
     onChange: (e) => onChange({ ...profil, [nom]: e.target.value }),
   })
 
-  const stats = cible
-    ? [
-        {
-          label: 'Calories',
-          value: `${cible.kcal}`,
-          helper: 'kcal / jour',
-          icon: LocalFireDepartmentRoundedIcon,
-          tone: 'primary',
-        },
-        {
-          label: 'Protéines',
-          value: `${cible.proteines} g`,
-          helper: 'Maintien et récupération',
-          icon: FitnessCenterRoundedIcon,
-          tone: 'secondary',
-        },
-        {
-          label: 'Glucides',
-          value: `${cible.glucides} g`,
-          helper: 'Énergie disponible',
-          icon: GrainRoundedIcon,
-          tone: 'tertiary',
-        },
-        {
-          label: 'Lipides',
-          value: `${cible.lipides} g`,
-          helper: '25 % des calories',
-          icon: WaterDropRoundedIcon,
-          tone: 'success',
-        },
-      ]
-    : []
-
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 2.5, md: 3.5 } }}>
       <Card
         hero
         sx={{
@@ -127,42 +122,77 @@ export default function ProfilForm({ profil, onChange, options, cible, onCalcule
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: EASE }}
-          sx={{ position: 'relative', zIndex: 1, p: { xs: 3, sm: 4, md: 5 }, maxWidth: 760 }}
+          sx={{ position: 'relative', zIndex: 1, p: { xs: 3, sm: 4, md: 5 }, maxWidth: 1100 }}
         >
-          <Chip
-            label="Algorithme génétique · Programmation linéaire"
-            tone="hero"
-            sx={{
-              mb: 2,
-              // Autorise le retour à la ligne sur mobile au lieu de rogner le libellé.
-              maxWidth: '100%',
-              height: 'auto',
-              minHeight: 30,
-              py: 0.5,
-              '& .MuiChip-label': { whiteSpace: 'normal', lineHeight: 1.35 },
-            }}
-          />
           <Typography variant="displayLarge" component="p" sx={{ color: '#FFFFFF', mb: 1.5 }}>
             Votre menu de sportif, optimisé au centime près.
           </Typography>
           <Typography variant="bodyLarge" sx={{ color: 'rgba(255,255,255,0.82)', maxWidth: 620 }}>
-            Renseignez votre profil, choisissez vos aliments : l’algorithme génétique compose un menu
+            Renseignez votre profil, choisissez vos aliments : notre solution compose un menu
             journalier au coût minimal tout en respectant vos besoins en calories et macronutriments.
           </Typography>
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 2.5 }}>
-            <Chip
-              label={nbAliments ? `${nbAliments} aliments disponibles` : 'Base alimentaire Monoprix'}
-              tone="hero"
-            />
-            <Chip label="Comparaison simplexe" tone="hero" />
-            <Chip label="Reproductible avec une graine" tone="hero" />
+          <Box sx={{ mt: 3 }}>
+            <Typography
+              variant="labelLarge"
+              component="h2"
+              sx={{ color: '#FFFFFF', fontWeight: 600, mb: 1 }}
+            >
+              Guide d’utilisation
+            </Typography>
+            <Box
+              component="ol"
+              sx={{
+                m: 0,
+                p: 0,
+                listStyle: 'none',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 1,
+              }}
+            >
+              {GUIDE_ETAPES.map((etape, i) => (
+                <Box
+                  component="li"
+                  key={i}
+                  sx={{
+                    display: 'grid',
+                    gridTemplateColumns: '18px minmax(0, 1fr)',
+                    columnGap: 1,
+                    alignItems: 'baseline',
+                  }}
+                >
+                  <Typography
+                    component="span"
+                    variant="body2"
+                    aria-hidden="true"
+                    sx={{
+                      color: '#FFFFFF',
+                      fontWeight: 600,
+                      fontVariantNumeric: 'tabular-nums',
+                    }}
+                  >
+                    {i + 1}.
+                  </Typography>
+                  <Typography
+                    component="span"
+                    variant="body2"
+                    sx={{
+                      color: 'rgba(255,255,255,0.82)',
+                      whiteSpace: guideUneLigne ? 'nowrap' : 'normal',
+                    }}
+                  >
+                    {guideComplet ? etape.longue : etape.courte}
+                  </Typography>
+                </Box>
+              ))}
+            </Box>
           </Box>
         </Box>
       </Card>
 
       <Card>
         <Box sx={{ p: { xs: 2.5, sm: 3, md: 3.5 } }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2.5 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 3 }}>
             <Box
               sx={{
                 width: 44,
@@ -190,11 +220,14 @@ export default function ProfilForm({ profil, onChange, options, cible, onCalcule
           <Box
             sx={{
               display: 'grid',
-              gap: 2,
+              gap: { xs: 2, md: 2.5 },
               gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },
             }}
           >
             <TextField select label="Sexe" {...champ('sexe')}>
+              <MenuItem value="" disabled>
+                Sélectionner…
+              </MenuItem>
               {options.sexes.map((v) => (
                 <MenuItem key={v} value={v}>
                   {v}
@@ -225,13 +258,19 @@ export default function ProfilForm({ profil, onChange, options, cible, onCalcule
               {...champ('activite')}
               sx={{ gridColumn: { sm: 'span 2', md: 'span 2' } }}
             >
+              <MenuItem value="" disabled>
+                Sélectionner…
+              </MenuItem>
               {options.activites.map((v) => (
                 <MenuItem key={v} value={v}>
-                  {v}
+                  {LIBELLES_ACTIVITE[String(v).trim()] ?? v}
                 </MenuItem>
               ))}
             </TextField>
             <TextField select label="Objectif" {...champ('objectif')}>
+              <MenuItem value="" disabled>
+                Sélectionner…
+              </MenuItem>
               {options.objectifs.map((v) => (
                 <MenuItem key={v} value={v}>
                   {v}
@@ -239,6 +278,9 @@ export default function ProfilForm({ profil, onChange, options, cible, onCalcule
               ))}
             </TextField>
             <TextField select label="Type de sport" {...champ('sport')}>
+              <MenuItem value="" disabled>
+                Sélectionner…
+              </MenuItem>
               {options.sports.map((v) => (
                 <MenuItem key={v} value={v}>
                   {v}
@@ -247,7 +289,7 @@ export default function ProfilForm({ profil, onChange, options, cible, onCalcule
             </TextField>
           </Box>
 
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.5, mt: 3 }}>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.5, mt: 3.5 }}>
             <Button
               variant="filled"
               size="large"
@@ -272,7 +314,7 @@ export default function ProfilForm({ profil, onChange, options, cible, onCalcule
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 1.5,
-              mb: 1.5,
+              mb: { xs: 2, md: 2.5 },
               flexWrap: 'wrap',
             }}
           >
@@ -286,21 +328,18 @@ export default function ProfilForm({ profil, onChange, options, cible, onCalcule
             </Box>
             <Chip label="Cible calculée" tone="success" icon={<AutoAwesomeRoundedIcon />} />
           </Box>
-          <Box
-            sx={{
-              display: 'grid',
-              gap: 2,
-              gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },
-            }}
-          >
-            {stats.map((s, i) => (
-              <StatCard key={s.label} {...s} delay={i * 0.06} />
-            ))}
-          </Box>
+          <RepartitionCalorique cible={cible} />
         </Box>
       ) : (
         <Card tonal sx={{ borderStyle: 'dashed' }}>
-          <Box sx={{ p: { xs: 2.5, sm: 3 }, display: 'flex', alignItems: 'center', gap: 2 }}>
+          <Box
+            sx={{
+              p: { xs: 2.5, sm: 3, md: 3.5 },
+              display: 'flex',
+              alignItems: 'center',
+              gap: { xs: 2, md: 2.5 },
+            }}
+          >
             <Box
               sx={{
                 width: 46,

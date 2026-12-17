@@ -22,6 +22,5 @@ export const NAV_ITEMS = [
     label: 'Résultats',
     icon: InsightsRoundedIcon,
     title: 'Résultats de l’optimisation',
-    subtitle: 'Menu proposé, apports et convergence de l’AG',
   },
 ]

@@ -20,7 +20,7 @@ export default function ParametresAG({ params, onChange }) {
   return (
     <Card>
       <Box sx={{ p: { xs: 2.5, sm: 3, md: 3.5 } }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2.5 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 3 }}>
           <Box
             sx={{
               width: 44,
@@ -48,7 +48,7 @@ export default function ParametresAG({ params, onChange }) {
         <Box
           sx={{
             display: 'grid',
-            gap: 2,
+            gap: { xs: 2, md: 2.5 },
             gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },
           }}
         >
@@ -80,8 +80,8 @@ export default function ParametresAG({ params, onChange }) {
 
         <Box
           sx={{
-            mt: 2.5,
-            p: 2,
+            mt: 3,
+            p: { xs: 2, sm: 2.5 },
             borderRadius: `${RADIUS.md}px`,
             bgcolor: p.tertiaryContainer,
             color: p.onTertiaryContainer,

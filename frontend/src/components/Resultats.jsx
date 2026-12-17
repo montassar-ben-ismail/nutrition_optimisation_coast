@@ -77,7 +77,7 @@ function EnTeteSection({ icon: Icon, titre, sousTitre, action }) {
         justifyContent: 'space-between',
         gap: 1.5,
         flexWrap: 'wrap',
-        mb: 2,
+        mb: { xs: 2, sm: 2.5 },
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -126,12 +126,12 @@ export default function Resultats({
       <Card hero sx={{ borderStyle: 'dashed' }}>
         <Box
           sx={{
-            p: { xs: 3, sm: 5 },
+            p: { xs: 3.5, sm: 5, md: 6 },
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             textAlign: 'center',
-            gap: 2,
+            gap: { xs: 2, sm: 2.5 },
           }}
         >
           <Box
@@ -150,11 +150,7 @@ export default function Resultats({
           <Typography variant="headlineLarge" component="h2" sx={{ fontWeight: 500 }}>
             Aucun menu optimisé pour l’instant
           </Typography>
-          <Typography variant="bodyLarge" color="text.secondary" sx={{ maxWidth: 560 }}>
-            Lancez l’algorithme génétique pour obtenir un menu journalier au coût minimal, comparé à
-            la solution de référence du simplexe.
-          </Typography>
-          <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', justifyContent: 'center', mt: 1 }}>
+          <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', justifyContent: 'center', mt: 1.5 }}>
             <Button
               variant="filled"
               size="large"
@@ -175,9 +171,6 @@ export default function Resultats({
               Choisir les aliments
             </Button>
           </Box>
-          <Typography variant="caption" color="text.secondary">
-            Astuce : définissez une graine dans les paramètres AG pour un résultat reproductible.
-          </Typography>
         </Box>
       </Card>
     )
@@ -198,11 +191,11 @@ export default function Resultats({
   const ecartEleve = ref && Math.abs(ref.ecart_pct) > 25
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 2.5, md: 3.5 } }}>
       <Box
         sx={{
           display: 'grid',
-          gap: 2,
+          gap: { xs: 2, md: 2.5 },
           gridTemplateColumns: {
             xs: '1fr',
             sm: 'repeat(2, minmax(0, 1fr))',
@@ -260,13 +253,13 @@ export default function Resultats({
       <Box
         sx={{
           display: 'grid',
-          gap: 3,
+          gap: { xs: 3, lg: 3.5 },
           gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1.55fr) minmax(0, 1fr)' },
           alignItems: 'start',
         }}
       >
         <Card sx={{ overflow: 'hidden' }}>
-          <Box sx={{ p: { xs: 2.5, sm: 3 }, pb: { xs: 1.5, sm: 2 } }}>
+          <Box sx={{ p: { xs: 2.5, sm: 3, md: 3.5 }, pb: { xs: 1.5, sm: 2 } }}>
             <EnTeteSection
               icon={RestaurantRoundedIcon}
               titre="Menu proposé"
@@ -276,7 +269,7 @@ export default function Resultats({
           </Box>
 
           {petitEcran ? (
-            <Box sx={{ px: 2, pb: 2.5, display: 'flex', flexDirection: 'column', gap: 1 }}>
+            <Box sx={{ px: { xs: 2.5, sm: 3 }, pb: 2.5, display: 'flex', flexDirection: 'column', gap: 1.25 }}>
               {resultat.menu.map((m) => (
                 <Box
                   key={m.nom}
@@ -307,7 +300,11 @@ export default function Resultats({
             </Box>
           ) : (
             <TableContainer sx={{ overflowX: 'auto', overflowY: 'hidden' }}>
-              <Table size="small" aria-label="Menu proposé par l'algorithme génétique">
+              <Table
+                size="small"
+                aria-label="Menu proposé par l'algorithme génétique"
+                sx={{ '& .MuiTableCell-root': { py: { xs: 1, sm: 1.25 } } }}
+              >
                 <TableHead>
                   <TableRow>
                     <TableCell sx={{ pl: { xs: 2.5, sm: 3 } }}>Aliment</TableCell>
@@ -346,7 +343,7 @@ export default function Resultats({
           <Box
             sx={{
               px: { xs: 2.5, sm: 3 },
-              py: 2,
+              py: { xs: 1.75, sm: 2 },
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -365,13 +362,13 @@ export default function Resultats({
         </Card>
 
         <Card>
-          <Box sx={{ p: { xs: 2.5, sm: 3 } }}>
+          <Box sx={{ p: { xs: 2.5, sm: 3, md: 3.5 } }}>
             <EnTeteSection
               icon={TrackChangesRoundedIcon}
               titre="Apports vs cible"
               sousTitre="Totaux obtenus comparés à votre cible nutritionnelle."
             />
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 2.5, sm: 3 } }}>
               {NUTRIMENTS.map((n) => {
                 const obtenu = Number(t[n.key] ?? 0)
                 const cibleVal = Number(c[n.key] ?? 0)
@@ -423,7 +420,7 @@ export default function Resultats({
                 )
               })}
             </Box>
-            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2.5 }}>
+            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 3 }}>
               Les barres sont plafonnées à 100 % ; le pourcentage exact est indiqué à droite.
             </Typography>
           </Box>
@@ -431,7 +428,7 @@ export default function Resultats({
       </Box>
 
       <Card>
-        <Box sx={{ p: { xs: 2.5, sm: 3 }, pb: { xs: 1, sm: 1.5 } }}>
+        <Box sx={{ p: { xs: 2.5, sm: 3, md: 3.5 }, pb: { xs: 1, sm: 1.5 } }}>
           <EnTeteSection
             icon={ShowChartRoundedIcon}
             titre="Convergence de l’algorithme génétique"
@@ -448,7 +445,7 @@ export default function Resultats({
             }
           />
         </Box>
-        <Box sx={{ px: { xs: 1.5, sm: 2.5 }, pb: { xs: 2, sm: 2.5 }, pt: 0 }}>
+        <Box sx={{ px: { xs: 1.5, sm: 2.5, md: 3 }, pb: { xs: 2, sm: 2.5, md: 3 }, pt: 0 }}>
           <CourbeConvergence historique={historique} />
         </Box>
       </Card>
