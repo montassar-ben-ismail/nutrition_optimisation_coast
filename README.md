@@ -20,6 +20,7 @@ pour 100 g. L'ancienne base de 20 aliments reste disponible dans `aliments.csv`.
 |---|---|
 | **Backend** | Python, FastAPI, NumPy, SciPy (HiGHS) |
 | **Frontend** | React 18, Vite, Material UI 6 (Material Design 3), React Router, Recharts, Framer Motion |
+| **Analytics** | Vercel Web Analytics (`@vercel/analytics/react`) |
 | **Données** | Scraping Monoprix → 46 aliments (`web_scraping/aliments_nouvelle.csv`) |
 | **Déploiement** | Vercel Services (frontend Vite + backend FastAPI) via `vercel.json` |
 
@@ -370,6 +371,9 @@ Le projet se déploie en **un seul projet Vercel** avec
    Build Command / Output Directory : chaque service utilise `vercel.json`.
 3. Variante CLI : `npm i -g vercel`, `vercel login`, puis `vercel --prod` depuis
    la racine.
+4. Activer **Web Analytics** dans l'onglet **Analytics** du projet Vercel
+   (le composant `<Analytics />` de `@vercel/analytics/react` est déjà monté
+   dans `frontend/src/main.jsx`).
 
 Les étapes détaillées (test local avec `npx vercel@latest dev`, vérifications
 après déploiement, limites) sont dans
