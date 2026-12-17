@@ -1,0 +1,47 @@
+nom,prix_kg,kcal,proteines,glucides,lipides,max_g,categorie,produit_source,date_releve,source_nutrition
+Concentré de tomate,5.52,95.0,4.3,19.0,0.5,60.0,Conserves,Double concentré de tomate,2026-12-15,table générique
+Haricots (conserve),12.57,115.0,7.5,20.0,0.5,300.0,Conserves,Haricots blancs,2026-12-15,table générique
+Lentilles (conserve),15.45,116.0,9.0,20.0,0.4,300.0,Conserves,Lentille rouge,2026-12-15,table générique
+Petits pois et carottes,10.25,50.0,3.0,8.0,0.5,200.0,Conserves,Petit pois et carotte,2026-12-15,table générique
+Pois chiches (conserve),11.43,135.0,7.5,21.0,2.5,300.0,Conserves,Pois chiches,2026-12-15,table générique
+Sardines (conserve),26.88,208.0,25.0,0.0,11.0,200.0,Conserves,Sardines à la tomate,2026-12-15,table générique
+Thon (conserve),24.95,190.0,25.0,0.0,10.0,200.0,Conserves,Thon entier,2026-12-15,table générique
+Farine,0.85,364.0,10.0,76.0,1.0,200.0,Céréales,Farine,2026-12-15,table générique
+Flocons d'avoine,22.47,370.0,13.0,60.0,7.0,150.0,Céréales,Farine d'avoine,2026-12-15,table générique
+Pain,1.8,270.0,9.0,55.0,1.0,400.0,Céréales,Pain rustique,2026-12-15,table générique
+Pâtes,0.81,350.0,12.0,72.0,1.5,300.0,Céréales,Pâte spaghetti,2026-12-15,table générique
+Riz,3.5,360.0,7.0,79.0,0.6,300.0,Céréales,Riz étuvé,2026-12-15,table générique
+Semoule / Couscous,0.79,360.0,12.0,73.0,1.5,300.0,Céréales,Semoule grain fin,2026-12-15,table générique
+Dattes,6.0,282.0,2.5,75.0,0.4,100.0,Fruits,Dattes,2026-12-15,table générique
+Kiwi,11.88,61.0,1.1,14.7,0.5,200.0,Fruits,Kiwi,2026-12-15,table générique
+Orange,6.0,47.0,0.9,11.8,0.1,300.0,Fruits,Orange Thompson Navel AA,2026-12-15,table générique
+Pomme,12.5,52.0,0.3,13.8,0.2,300.0,Fruits,Pomme golden A,2026-12-15,table générique
+Aubergine,3.0,25.0,1.0,6.0,0.2,300.0,Légumes,Aubergine,2026-12-15,table générique
+Carotte,44.75,27.0,0.6,5.8,0.2,200.0,Légumes,Carottes extra fins,2026-12-15,table générique
+Chou-fleur,1.5,25.0,1.9,5.0,0.3,300.0,Légumes,Chou fleur,2026-12-15,table générique
+Concombre,6.12,15.0,0.65,3.6,0.1,300.0,Légumes,Concombre,2026-12-15,table générique
+Courgette,6.24,17.0,1.2,3.1,0.3,300.0,Légumes,Courgette,2026-12-15,table générique
+Poivron,12.5,26.0,1.0,6.0,0.3,200.0,Légumes,Poivron carré,2026-12-15,table générique
+Pomme de terre,4.6,77.0,2.0,17.0,0.1,500.0,Légumes,Pomme de terre nouvelle,2026-12-15,table générique
+Salade,3.75,15.0,1.4,2.9,0.2,200.0,Légumes,Salade romaine,2026-12-15,table générique
+Tomate,4.6,18.0,0.9,3.9,0.2,300.0,Légumes,Tomate allongée,2026-12-15,table générique
+Épinard,6.24,23.0,2.9,3.6,0.4,300.0,Légumes,Epinard,2026-12-15,table générique
+Fèves,9.29,341.0,26.0,58.0,1.5,150.0,Légumes secs,Févettes décortiquées,2026-12-15,table générique
+Haricots (secs),14.83,330.0,23.0,60.0,1.5,150.0,Légumes secs,Haricots blancs,2026-12-15,table générique
+Lentilles (sèches),14.83,350.0,25.0,60.0,1.1,150.0,Légumes secs,Lentilles vertes,2026-12-15,table générique
+Pois chiches (secs),18.88,364.0,19.0,61.0,6.0,150.0,Légumes secs,Pois chiches,2026-12-15,table générique
+Huile d'olive,18.08,884.0,0.0,0.0,100.0,40.0,Matières grasses,Huile d'olive extra vierge,2026-12-15,table générique
+Huile végétale,5.15,884.0,0.0,0.0,100.0,40.0,Matières grasses,Huile végétale,2026-12-15,table générique
+Crevettes,121.5,99.0,24.0,0.2,0.3,200.0,Poissons,Chevrettes décortiquées,2026-12-15,table générique
+Merlu,57.5,85.0,17.0,0.0,1.0,300.0,Poissons,Merlu,2026-12-15,table générique
+Saumon,84.9,208.0,20.0,0.0,13.0,200.0,Poissons,Saumon,2026-12-15,table générique
+Lait demi-écrémé,1.31,47.0,3.3,4.8,1.6,500.0,Produits laitiers,Lait 1/2 écrémé,2026-12-15,table générique
+Skyr,14.33,63.0,11.0,4.0,0.2,300.0,Produits laitiers,Yaourt Skyr,2026-12-15,table générique
+Yaourt grec,10.0,97.0,3.8,3.6,7.5,300.0,Produits laitiers,Yaourt à la grecque,2026-12-15,table générique
+Yaourt nature,4.45,61.0,3.5,4.7,3.3,400.0,Produits laitiers,Yaourt,2026-12-15,table générique
+Bœuf haché,43.5,215.0,18.0,0.0,15.0,250.0,Viandes,Habra de bœuf,2026-12-15,table générique
+Cuisse de poulet,12.65,177.0,18.0,0.0,11.0,300.0,Viandes,Haut de cuisse de poulet,2026-12-15,table générique
+Dinde,21.45,150.0,20.0,0.0,8.0,300.0,Viandes,Habra dinde hachée emballée,2026-12-15,table générique
+Escalope de poulet,45.0,120.0,22.5,0.0,2.6,400.0,Viandes,Escalope de poulet,2026-12-15,table générique
+Poulet entier,9.49,195.0,19.0,0.0,13.0,300.0,Viandes,Poulet pac djaija,2026-12-15,table générique
+Œufs,5.75,143.0,12.6,0.7,9.5,300.0,Œufs,Oeufs frais,2026-12-15,table générique
