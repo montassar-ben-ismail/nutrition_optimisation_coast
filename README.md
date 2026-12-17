@@ -20,7 +20,6 @@ pour 100 g. L'ancienne base de 20 aliments reste disponible dans `aliments.csv`.
 | Collecte et base d'aliments (`web_scraping/`) | Terminé | 532 produits scrapés → 46 aliments retenus, contrôles qualité sans erreur |
 | Algorithme génétique (`ag.py`) | Fonctionnel, à améliorer | Converge vers des optimums locaux : écart important avec le simplexe |
 | Référence simplexe (`baseline.py`) | Terminé | Optimum continu via SciPy HiGHS |
-| Interface Tkinter (`gui.py`) | Terminé (alternative) | Toujours fonctionnelle ; l'interface web React est désormais l'interface principale |
 | API FastAPI (`api.py`) | Terminé | Endpoints `/api/aliments`, `/api/options`, `/api/cible`, `/api/optimiser` |
 | Interface web React (`frontend/`) | Terminé | 3 pages (Profil, Aliments, Résultats), thème clair/sombre, responsive, build dans `dist/` |
 | Référence MILP discrète (pas de 10 g) | À faire | Pour comparer l'AG à l'optimum exact du problème discret |
@@ -41,9 +40,7 @@ base (7,88 TND contre 3,68 TND, soit +114 %).
   catégorie, paramètres de l'AG (population, générations, mutation, graine).
 - **API FastAPI** (`api.py`) : calcul de la cible, liste des aliments, options,
   lancement de l'optimisation (AG + simplexe).
-- Interface graphique Tkinter en 3 onglets (Profil, Aliments, Résultats),
-  conservée comme alternative.
-- Courbe de convergence de l'AG (Recharts côté web, matplotlib côté Tkinter).
+- Courbe de convergence de l'AG (Recharts côté web).
 - Comparaison du coût de l'AG avec l'optimum du simplexe.
 - Scripts exécutables sans interface pour tester chaque module.
 
@@ -57,7 +54,6 @@ base (7,88 TND contre 3,68 TND, soit +114 %).
 | `ag.py` | Algorithme génétique |
 | `baseline.py` | Résolution exacte par programmation linéaire (SciPy) |
 | `api.py` | Backend FastAPI pour l'interface web React |
-| `gui.py` | Interface graphique Tkinter (alternative) |
 | `frontend/` | Interface web React + Vite (MUI, React Router, Recharts, Framer Motion) |
 | `frontend/src/App.jsx` | État global, validation, appels API et routes `/profil`, `/aliments`, `/resultats` |
 | `frontend/src/components/` | `ProfilForm`, `ParametresAG`, `AlimentTable`, `Resultats`, `CourbeConvergence`, layout et composants UI |
@@ -76,8 +72,7 @@ base (7,88 TND contre 3,68 TND, soit +114 %).
 ## Prérequis
 
 - Python 3.10 ou plus récent
-- `numpy`, `matplotlib`, `scipy`, `beautifulsoup4`, `fastapi`, `uvicorn` (voir `requirements.txt`)
-- Tkinter (inclus dans l'installation standard de Python) pour l'interface de bureau
+- `numpy`, `scipy`, `beautifulsoup4`, `fastapi`, `uvicorn` (voir `requirements.txt`)
 - Node.js / npm (Node 18+) pour l'interface web React
 
 ## Installation
@@ -120,22 +115,6 @@ Ouvrir ensuite <http://localhost:5173>. Le serveur Vite redirige les appels
 Pour servir le build de production : `npm run build` puis `npm run preview`
 (ou servir `frontend/dist/` derrière le backend).
 
-### Interface graphique Tkinter (alternative)
-
-```bash
-py gui.py
-```
-
-1. Onglet **Profil** : saisir sexe, âge, poids, taille, activité, objectif et
-   type de sport, puis cliquer sur **Calculer la cible**.
-2. Onglet **Aliments** : cocher les aliments autorisés, modifier si besoin les
-   prix et les quantités maximales (46 aliments issus de la base Monoprix).
-3. Cliquer sur **Optimiser le menu (algorithme génétique)**.
-
-Les résultats s'affichent dans l'onglet **Résultats** : menu détaillé, coût AG,
-référence simplexe, écart en pourcentage, totaux nutritionnels et courbe de
-convergence.
-
 ### Scripts en ligne de commande
 
 ```bash
@@ -147,7 +126,7 @@ py -X utf8 baseline.py    # calcule l'optimum par simplexe
 
 L'option `-X utf8` force l'UTF-8 dans le terminal Windows et évite les accents
 illisibles. Les scripts `ag.py` et `baseline.py` utilisent un profil codé en dur
-et n'ont pas besoin de la GUI.
+et n'ont pas besoin de l'interface web.
 
 ### Pipeline web scraping Monoprix
 
@@ -307,8 +286,8 @@ Profil par défaut : homme, 25 ans, 75 kg, 178 cm, activité modérée, maintien
 > locaux ; c'est le chantier prioritaire d'amélioration (voir Limites et perspectives).
 
 Les résultats varient d'un lancement à l'autre lorsque aucune graine n'est
-fixée. L'interface web et l'API permettent de renseigner une graine ; l'interface
-Tkinter n'offre pas encore cette option.
+fixée. L'interface web et l'API permettent de renseigner une graine pour rendre
+les résultats reproductibles.
 
 ## Vérification rapide
 
@@ -329,8 +308,8 @@ py -X utf8 web_scraping/validation.py
 
 ## Interface web React (implémentée)
 
-L'interface Tkinter a été complétée par une interface web React communicant avec
-le backend Python.
+L'application dispose d'une interface web React communicant avec le backend
+Python.
 
 - **Backend** — `api.py` (FastAPI) :
   - `GET /api/aliments` : liste des aliments (prix, macros, max, catégorie)
@@ -365,10 +344,6 @@ le backend Python.
 - **Produits écartés** : 171 produits non retenus (151 non reconnus/exclus, 20 avec
   conditionnement illisible) ; certains formats (`400 g + 75 g gratuit`,
   « la botte », « tranches ») ne sont pas encore gérés.
-- **GUI Tkinter** : la grille de 46 aliments peut déborder de la fenêtre ;
-  l'interface web React (responsive) est désormais l'interface principale.
-- **Reproductibilité** : une graine est disponible dans l'interface web et l'API
-  (`graine`), mais reste absente de l'interface Tkinter.
 - **Tests** : pas encore de tests automatisés.
 - **Perspectives** : référence MILP discrète (pas de 10 g), export du menu,
   ajout d'aliments depuis l'interface, suivi de l'évolution des prix.
