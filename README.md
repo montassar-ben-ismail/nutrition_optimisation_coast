@@ -1,52 +1,53 @@
 # Nutrition du sportif à coût minimal — Algorithme génétique
 
-Application Python qui compose un **menu journalier pour un sportif au coût minimal**
-tout en respectant ses besoins caloriques et en macronutriments.
+Application Python qui compose un **menu journalier pour un sportif au coût
+minimal** tout en respectant ses besoins caloriques et en macronutriments.
 L'algorithme génétique (AG) est comparé à une solution de référence obtenue par
 programmation linéaire (simplexe).
 
-La base d'aliments utilisée par défaut provient désormais d'un **scraping des prix
+La base d'aliments utilisée par défaut provient d'un **scraping des prix
 Monoprix Tunisie** : 532 produits relevés, décomposition nutritionnelle associée
 par type d'aliment, et base finale de **46 aliments** avec prix au kg et valeurs
 pour 100 g. L'ancienne base de 20 aliments reste disponible dans `aliments.csv`.
 
-## Statut du projet
+> **Contributeurs / agents** : l'avancement détaillé, les décisions produit, les
+> règles de design et les points de vigilance sont documentés dans
+> [`deepseek.md`](deepseek.md).
 
-*Dernière mise à jour : 16 décembre 2026*
+## Aperçu
 
-| Volet | État | Détails |
-|---|---|---|
-| Calcul de la cible nutritionnelle (`profil.py`) | Terminé | Mifflin-St Jeor, activité, objectif, type de sport |
-| Collecte et base d'aliments (`web_scraping/`) | Terminé | 532 produits scrapés → 46 aliments retenus, contrôles qualité sans erreur |
-| Algorithme génétique (`ag.py`) | Fonctionnel, à améliorer | Converge vers des optimums locaux : écart important avec le simplexe |
-| Référence simplexe (`baseline.py`) | Terminé | Optimum continu via SciPy HiGHS |
-| API FastAPI (`api.py`) | Terminé | Endpoints `/api/aliments`, `/api/options`, `/api/cible`, `/api/optimiser` |
-| Interface web React (`frontend/`) | Terminé | 3 pages (Profil, Aliments, Résultats), thème clair/sombre, responsive, build dans `dist/` |
-| Référence MILP discrète (pas de 10 g) | À faire | Pour comparer l'AG à l'optimum exact du problème discret |
-| Tests automatisés | À faire | Aucun test automatisé pour le moment |
+| | |
+|---|---|
+| **Backend** | Python, FastAPI, NumPy, SciPy (HiGHS) |
+| **Frontend** | React 18, Vite, Material UI 6 (Material Design 3), React Router, Recharts, Framer Motion |
+| **Données** | Scraping Monoprix → 46 aliments (`web_scraping/aliments_nouvelle.csv`) |
+| **Déploiement** | Vercel Services (frontend Vite + backend FastAPI) via `vercel.json` |
 
-**Priorité en cours** : réduire l'écart entre l'AG et le simplexe sur la nouvelle
-base (7,88 TND contre 3,68 TND, soit +114 %).
+### Fonctionnalités
 
-## Fonctionnalités
-
-- Calcul personnalisé de la cible nutritionnelle (formule de Mifflin-St Jeor, niveau d'activité, objectif, type de sport).
-- **Collecte web Monoprix** (`web_scraping/`) : scraping des prix et conditionnements, cache HTML local, respect de `robots.txt`.
-- **Décomposition nutritionnelle** des produits : rattachement à un type d'aliment via une table de référence (kcal, protéines, glucides, lipides pour 100 g) et calcul du prix au kg.
-- Base finale de **46 aliments** (`web_scraping/aliments_nouvelle.csv`) avec prix, macros et quantités maximales modifiables.
+- Calcul personnalisé de la cible nutritionnelle (formule de Mifflin-St Jeor,
+  niveau d'activité, objectif, type de sport).
+- **Collecte web Monoprix** (`web_scraping/`) : scraping des prix et
+  conditionnements, cache HTML local, respect de `robots.txt`.
+- **Décomposition nutritionnelle** des produits : rattachement à un type
+  d'aliment via une table de référence (kcal, protéines, glucides, lipides pour
+  100 g) et calcul du prix au kg.
+- Base finale de **46 aliments** (`web_scraping/aliments_nouvelle.csv`) avec
+  prix, macros et quantités maximales (les prix ne sont pas modifiables dans
+  l'interface).
 - Optimisation du menu par algorithme génétique (coût minimal + pénalités).
 - **Interface web React** (`frontend/`) : pages Profil, Aliments et Résultats,
-  navigation mobile/desktop, thème clair/sombre, recherche et filtrage par
-  catégorie, paramètres de l'AG (population, générations, mutation, graine).
+  thème clair/sombre, responsive mobile/tablette/desktop, recherche et filtrage
+  par catégorie, paramètres de l'AG (population, générations, mutation, graine).
 - **API FastAPI** (`api.py`) : calcul de la cible, liste des aliments, options,
   lancement de l'optimisation (AG + simplexe).
-- Courbe de convergence de l'AG (Recharts côté web).
-- Comparaison du coût de l'AG avec l'optimum du simplexe.
+- Courbe de convergence de l'AG (Recharts) et comparaison du coût de l'AG avec
+  l'optimum du simplexe.
 - Scripts exécutables sans interface pour tester chaque module.
 
 ## Structure du projet
 
-| Fichier | Rôle |
+| Fichier / dossier | Rôle |
 |---|---|
 | `aliments.py` | Chargement de la base d'aliments (par défaut `web_scraping/aliments_nouvelle.csv`) |
 | `aliments.csv` | Ancienne base de 20 aliments (archive) |
@@ -54,20 +55,27 @@ base (7,88 TND contre 3,68 TND, soit +114 %).
 | `ag.py` | Algorithme génétique |
 | `baseline.py` | Résolution exacte par programmation linéaire (SciPy) |
 | `api.py` | Backend FastAPI pour l'interface web React |
+| `requirements.txt` | Dépendances Python (`numpy`, `scipy`, `beautifulsoup4`, `fastapi`, `uvicorn`) |
+| `web_scraping/` | Scraper Monoprix, tables de référence, construction et validation de la base |
 | `frontend/` | Interface web React + Vite (MUI, React Router, Recharts, Framer Motion) |
-| `frontend/src/App.jsx` | État global, validation, appels API et routes `/profil`, `/aliments`, `/resultats` |
-| `frontend/src/components/` | `ProfilForm`, `ParametresAG`, `AlimentTable`, `Resultats`, `CourbeConvergence`, layout et composants UI |
-| `frontend/dist/` | Build de production généré par `npm run build` |
-| `requirements.txt` | Dépendances Python (dont `fastapi` et `uvicorn`) |
-| `web_scraping/scraper_monoprix.py` | Scraper des produits Monoprix (prix, conditionnement, catégorie, date) |
-| `web_scraping/produits_monoprix.csv` | 532 produits bruts issus du scraping (relevé du 2026-12-15) |
-| `web_scraping/nutrition.py` | Reconnaissance du type d'aliment et chargement de la table de référence |
-| `web_scraping/reference_nutrition.csv` | Table de référence : 46 types d'aliments, valeurs pour 100 g, mots-clés, exclusions |
-| `web_scraping/construire_base.py` | Génère `aliments_nouvelle.csv` et `rapport_non_retenus.csv` |
-| `web_scraping/aliments_nouvelle.csv` | Base finale : 46 aliments (prix au kg + décomposition calorique) |
-| `web_scraping/rapport_non_retenus.csv` | Produits écartés et raison du rejet |
-| `web_scraping/validation.py` | Contrôles qualité de la base + comparaison AG ancienne/nouvelle base |
-| `web_scraping/brut/` | Cache HTML des pages téléchargées par le scraper (créé à l'exécution) |
+| `frontend/src/api.js` | Unique point d'entrée réseau (`fetch` relatif `/api/...`) |
+| `vercel.json` | Déploiement Vercel Services (service `frontend` Vite + service `backend` FastAPI) |
+| `.python-version` | Version Python du runtime Vercel (`3.12`) |
+| `deepseek.md` | Avancement, décisions produit et règles de design pour les agents |
+
+### Pipeline de données (`web_scraping/`)
+
+| Fichier | Rôle |
+|---|---|
+| `scraper_monoprix.py` | Scraper des produits Monoprix (prix, conditionnement, catégorie, date) |
+| `produits_monoprix.csv` | 532 produits bruts issus du scraping (relevé du 2026-12-15) |
+| `nutrition.py` | Reconnaissance du type d'aliment et chargement de la table de référence |
+| `reference_nutrition.csv` | Table de référence : 46 types d'aliments, valeurs pour 100 g, mots-clés, exclusions |
+| `construire_base.py` | Génère `aliments_nouvelle.csv` et `rapport_non_retenus.csv` |
+| `aliments_nouvelle.csv` | Base finale : 46 aliments (prix au kg + décomposition calorique) |
+| `rapport_non_retenus.csv` | Produits écartés et raison du rejet |
+| `validation.py` | Contrôles qualité de la base + comparaison AG ancienne/nouvelle base |
+| `brut/` | Cache HTML des pages téléchargées par le scraper (créé à l'exécution, ignoré par git) |
 
 ## Prérequis
 
@@ -87,7 +95,7 @@ py -m pip install -r requirements.txt
 
 ## Utilisation
 
-### Interface web React (principale)
+### Interface web React
 
 Deux terminaux sont nécessaires : le backend FastAPI et le frontend Vite.
 
@@ -108,12 +116,13 @@ Ouvrir ensuite <http://localhost:5173>. Le serveur Vite redirige les appels
    les paramètres de l'AG (population, générations, taux de mutation, graine
    optionnelle pour la reproductibilité).
 2. Page **Aliments** : rechercher et filtrer par catégorie, cocher/décocher les
-   aliments, modifier les prix et les quantités maximales.
+   aliments (prix affichés en lecture seule).
 3. Page **Résultats** : menu détaillé, coût AG, référence simplexe, écart en
    pourcentage, totaux vs cible et courbe de convergence.
 
 Pour servir le build de production : `npm run build` puis `npm run preview`
-(ou servir `frontend/dist/` derrière le backend).
+(le backend FastAPI ne sert pas `frontend/dist/` directement ; le proxy `/api`
+de `preview` prend le relais).
 
 ### Scripts en ligne de commande
 
@@ -160,13 +169,17 @@ changer le fichier de sortie.
 - Lipides : `25 % des calories / 9`
 - Glucides : reste des calories, `(kcal − 4×protéines − 9×lipides) / 4`
 
-| Activité | Facteur |
-|---|---|
-| Sédentaire | 1,20 |
-| Léger | 1,375 |
-| Modéré | 1,55 |
-| Intense | 1,725 |
-| Très intense | 1,90 |
+| Activité | Jours/semaine (libellé interface) | Facteur |
+|---|---|---|
+| Sédentaire | 0 jour/semaine | 1,20 |
+| Léger | 1–2 jours/semaine | 1,375 |
+| Modéré | 3–4 jours/semaine | 1,55 |
+| Intense | 5–6 jours/semaine | 1,725 |
+| Très intense | 7 jours/semaine | 1,90 |
+
+Les mentions entre parenthèses sont purement indicatives dans l'interface
+(`LIBELLES_ACTIVITE` dans `ProfilForm.jsx`) ; la valeur envoyée à l'API reste
+`Sédentaire`, `Léger`, etc.
 
 | Objectif | Ajustement |
 |---|---|
@@ -183,9 +196,10 @@ changer le fichier de sortie.
 ### 2. Collecte des prix Monoprix (`scraper_monoprix.py`)
 
 - 11 catégories du site `courses.monoprix.tn` (fruits, légumes, boucherie,
-  poissonnerie, conserves, pâtes/riz/légumes secs, huiles, lait, œufs, yaourts, pains).
+  poissonnerie, conserves, pâtes/riz/légumes secs, huiles, lait, œufs, yaourts,
+  pains).
 - Filtrage par mots-clés : seuls les aliments adaptés aux sportifs sont retenus
-  (les sauces, biscuits, boissons sucrées, etc. sont exclus).
+  (sauces, biscuits, boissons sucrées, etc. exclus).
 - Extraction du nom, prix (TND), conditionnement, catégorie et date de relevé.
 - Cache HTML dans `web_scraping/brut/` pour éviter de retélécharger les pages ;
   pause entre les requêtes et lecture de `robots.txt`.
@@ -224,8 +238,8 @@ changer le fichier de sortie.
 - `validation.py` contrôle : valeurs numériques présentes, noms uniques, valeurs
   non négatives, cohérence `protéines + glucides + lipides ≤ 100 g`, cohérence
   kcal/macros, prix au kg plausible, `max_g` suffisant.
-- `aliments.py` charge par défaut `web_scraping/aliments_nouvelle.csv` ; l'ancienne
-  base `aliments.csv` reste disponible pour comparaison.
+- `aliments.py` charge par défaut `web_scraping/aliments_nouvelle.csv` ;
+  l'ancienne base `aliments.csv` reste disponible pour comparaison.
 
 ### 5. Algorithme génétique (`ag.py`)
 
@@ -233,7 +247,8 @@ changer le fichier de sortie.
   `max_g // 10`.
 - **Population initiale** : tirages aléatoires rendus creux (40 % de gènes à 0).
 - **Fitness à minimiser** : `coût + λ × pénalité`, avec `λ = 200`.
-- **Pénalités** : calories hors de ±2 %, protéines inférieures à la cible, glucides hors de ±10 %, lipides hors de la bande 20–35 % des calories.
+- **Pénalités** : calories hors de ±2 %, protéines inférieures à la cible,
+  glucides hors de ±10 %, lipides hors de la bande 20–35 % des calories.
 - **Sélection** : tournoi de taille 3.
 - **Croisement** : uniforme, probabilité 0,8.
 - **Mutation** : probabilité 0,10 ; valeur aléatoire ou ajustement de ±1 à 3 pas.
@@ -271,8 +286,8 @@ format minimal `nom,prix_kg,kcal,proteines,glucides,lipides,max_g`.
 
 ## Résultats de référence
 
-Profil par défaut : homme, 25 ans, 75 kg, 178 cm, activité modérée, maintien, sport mixte
-(cible : 2701 kcal, 135 g protéines, 75 g lipides, 371 g glucides).
+Profil par défaut : homme, 25 ans, 75 kg, 178 cm, activité modérée, maintien,
+sport mixte (cible : 2701 kcal, 135 g protéines, 75 g lipides, 371 g glucides).
 
 | Indicateur | Nouvelle base (46 aliments, Monoprix) | Ancienne base (20 aliments) |
 |---|---|---|
@@ -281,9 +296,10 @@ Profil par défaut : homme, 25 ans, 75 kg, 178 cm, activité modérée, maintien
 | Totaux AG (graine 1) | 2705 kcal, 135 P, 360 G, 77 L | — |
 | Optimum discret (pas de 10 g) | à calculer (référence MILP prévue) | 4,27 TND |
 
-> **Point d'attention** : sur la nouvelle base, l'écart entre l'AG (7,88 TND) et le
-> simplexe (3,68 TND) est très important (+114 %). L'AG converge vers des optimums
-> locaux ; c'est le chantier prioritaire d'amélioration (voir Limites et perspectives).
+> **Point d'attention** : sur la nouvelle base, l'écart entre l'AG (7,88 TND) et
+> le simplexe (3,68 TND) est très important (+114 %). L'AG converge vers des
+> optimums locaux ; c'est le chantier prioritaire d'amélioration (voir
+> [Limites et perspectives](#limites-et-perspectives)).
 
 Les résultats varient d'un lancement à l'autre lorsque aucune graine n'est
 fixée. L'interface web et l'API permettent de renseigner une graine pour rendre
@@ -306,10 +322,7 @@ py -X utf8 web_scraping/validation.py
 # Aucun problème détecté.
 ```
 
-## Interface web React (implémentée)
-
-L'application dispose d'une interface web React communicant avec le backend
-Python.
+## API et interface web
 
 - **Backend** — `api.py` (FastAPI) :
   - `GET /api/aliments` : liste des aliments (prix, macros, max, catégorie)
@@ -321,22 +334,53 @@ Python.
   - CORS autorisé pour `http://localhost:5173` et `http://127.0.0.1:5173`
 - **Frontend** — dossier `frontend/` (React 18 + Vite, MUI, React Router,
   Recharts, Framer Motion) :
-  - `ProfilForm` : profil sportif et affichage de la cible
+  - `ProfilForm` : profil sportif, cible et guide d'utilisation
+  - `RepartitionCalorique` : carte « Calories totales » et répartition vers les
+    cartes Protéines / Lipides / Glucides (grammes, kcal, % et barres)
   - `ParametresAG` : population, générations, taux de mutation, graine
-  - `AlimentTable` : recherche, filtre par catégorie, sélection des aliments,
-    prix et quantités max modifiables
-  - `Resultats` : menu, coût AG vs simplexe, écart %, totaux vs cible
-  - `CourbeConvergence` : graphique Recharts de la fitness par génération
-  - Layout responsive (`TopBar`, `SideNav`, `BottomNav`, bouton flottant
-    d'optimisation), notifications et thème clair/sombre
-- **Build** : `frontend/dist/` contient un build de production à jour.
+  - `AlimentTable` : recherche, filtre par catégorie (chips), sélection ; prix en
+    lecture seule ; cartes sur mobile, tableau sur desktop
+  - `Resultats` : menu, coût AG vs simplexe, écart %, apports vs cible, alertes
+    et courbe de convergence (`CourbeConvergence`, Recharts)
+  - Layout responsive (`AppShell`, `TopBar`, `SideNav`, `BottomNav`, FAB),
+    notifications `Snackbar` et thème clair/sombre (`ColorModeContext`)
+- **Build** : `frontend/dist/` contient le build de production généré par
+  `npm run build` (non versionné).
+
+## Déploiement sur Vercel
+
+Le projet se déploie en **un seul projet Vercel** avec
+[Vercel Services](https://vercel.com/docs/services), configuré dans
+`vercel.json` à la racine :
+
+- service **`frontend`** (`root: "frontend/"`, framework Vite) : fichiers
+  statiques + rewrite SPA `/(.*)` → `/index.html` pour `/profil`, `/aliments`
+  et `/resultats` ;
+- service **`backend`** (`root: "."`, framework FastAPI,
+  `entrypoint: "api:app"`) : fonction Python serverless (`maxDuration: 60` s) ;
+- rewrites racine : `/api/(.*)` → service `backend` (le chemin d'origine est
+  conservé, donc les routes restent `/api/...`) et `/(.*)` → service `frontend`.
+  Les appels sont same-origin : `frontend/src/api.js` et le CORS ne changent pas.
+
+**Étapes** :
+
+1. Pousser le dépôt sur GitHub (branche `scraping` ou `main`).
+2. Vercel → **Add New… → Project** → importer le dépôt en laissant
+   **Root Directory** à la racine (`.`), puis **Deploy**. Ne pas surcharger
+   Build Command / Output Directory : chaque service utilise `vercel.json`.
+3. Variante CLI : `npm i -g vercel`, `vercel login`, puis `vercel --prod` depuis
+   la racine.
+
+Les étapes détaillées (test local avec `npx vercel@latest dev`, vérifications
+après déploiement, limites) sont dans
+[`deepseek.md`](deepseek.md#6-déploiement-vercel).
 
 ## Limites et perspectives
 
 - **Écart AG / simplexe** : sur la nouvelle base, l'AG (7,88 TND) est très loin du
   simplexe (3,68 TND). Pistes : recherche locale (AG mémétique), mutation guidée,
   opérateur de réparation des solutions infaisables, multi-démarrage / plusieurs
-  graines, référence MILP discrète (pas de 10 g) pour une comparaison plus juste.
+  graines, référence MILP discrète (pas de 10 g).
 - **Valeurs nutritionnelles génériques** : la décomposition provient d'une table de
   référence par type d'aliment, pas des étiquettes exactes des produits Monoprix.
 - **Prix datés** : relevé unique du 2026-12-15, à rafraîchir périodiquement ; le
@@ -347,6 +391,8 @@ Python.
 - **Tests** : pas encore de tests automatisés.
 - **Perspectives** : référence MILP discrète (pas de 10 g), export du menu,
   ajout d'aliments depuis l'interface, suivi de l'évolution des prix.
-- **Reverse proxy** : `frontend/vite.config.js` contient un `allowedHosts`
-  spécifique à un tunnel ngrok de développement, à adapter ou retirer pour un
-  autre déploiement.
+
+---
+
+Pour toute modification : lire [`deepseek.md`](deepseek.md) (état d'avancement,
+décisions produit, règles de design, checklist de validation).
