@@ -96,7 +96,7 @@ export default function App() {
     setErreurChargement('')
     try {
       const [liste, opts] = await Promise.all([getAliments(), getOptions()])
-      setAliments(liste.map((a) => ({ ...a, actif: true })))
+      setAliments(liste.map((a) => ({ ...a, actif: false })))
       setOptions(opts)
     } catch (e) {
       setErreurChargement(e.message)
