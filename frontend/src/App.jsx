@@ -7,6 +7,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { calculerCible, getAliments, getOptions, optimiser } from './api.js'
+import { appliquerSeo } from './seo.js'
 import AppShell from './components/layout/AppShell.jsx'
 import ProfilForm from './components/ProfilForm.jsx'
 import ParametresAG from './components/ParametresAG.jsx'
@@ -113,6 +114,10 @@ export default function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
   }, [location.pathname, reduce])
+
+  useEffect(() => {
+    appliquerSeo(location.pathname)
+  }, [location.pathname])
 
   const calculer = async () => {
     if (!profilComplet(profil)) {
